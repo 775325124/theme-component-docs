@@ -16,6 +16,7 @@
 整段包在 `try/catch` 里，任何异常都**静默吞掉**，不影响结账流程。
 
 ::: warning 平台变量与依赖
+
 - <code v-pre>{{{json checkout}}}</code> 等是 **Handlebars 三花括号原样输出**，必须放在 Shopline 结账页能解析模板的注入位置，普通商品页拿不到。
 - 访客 uid 存在 `localStorage.__gk_event_poster_uid`；来源参数读自 `localStorage.__gk_query`，需配合落地页写入逻辑。
 - 上报域名 `api.nuawuk.com` 为内部追踪服务，更换投放方案时记得同步。
