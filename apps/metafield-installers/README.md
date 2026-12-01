@@ -45,8 +45,10 @@ VS Code / Cursor 打开 JSON 时会自动按 `_installer.schema.json` 提示。
 | 直发请求被 CORS 拒 | 展开「浏览器拦截了？」复制脚本到店铺后台 Console 跑 |
 | 字段全部「已存在」 | 之前装过了，重复执行无副作用 |
 | 401 / 429 | token 过期或限流；关闭弹窗重开，组件会重新走 ready() 拿新 token |
+| `code:400` 且含 `IP address is not in the whitelist` | 安装走吉印客 `POST /product/metafield/definition/create`；若仍报 Shopline IP 限制，需后端用白名单出口代调或联系吉印客 |
 
 ## 实测记录
 
-- **2026-05-26（Task 1 探测）**：CORS ✅、token ✅。无版本路径返回 **404**；修正为 `.../admin/openapi/v20260901/metafield_definition.json` 后可用。
+- **2026-12-01**：一键安装改为吉印客代理 `POST https://shopline-app-cdn.qgergdv.com/product/metafield/definition/create`（Bearer 应用 token；body 与 OpenAPI 定义字段一致，不再包一层 `definition`）。
+- **2026-05-26（Task 1 探测）**：曾直调 `.../admin/openapi/v20260901/metafield_definition.json`（易受店铺 433 IP 白名单影响）。
 - **2026-05-26（Task 1 复测）**：`my_fields` 下 A（不传 access）与 B（传 `MERCHANT_READ_WRITE`）均为 **200**；响应里 `access` 可能仍为 `null`，属服务端表现。实现按模板 `defaults.access` / `fields[].access` 透传，不按 namespace 限制。

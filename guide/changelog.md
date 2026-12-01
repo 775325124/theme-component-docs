@@ -6,6 +6,15 @@
 绝大多数变更由 Cursor Agent Skill 自动生成草稿；如果你的改动是手写的，**请回来这里追加一条**。
 :::
 
+## 2026-12
+
+<div class="changelog-item">
+<time>2026-12-01</time>
+
+**元字段一键安装**：改走吉印客 `POST /product/metafield/definition/create`（应用 Bearer token，避免浏览器直调店铺 OpenAPI 触发 433）。
+
+</div>
+
 ## 2026-06
 
 <div class="changelog-item">

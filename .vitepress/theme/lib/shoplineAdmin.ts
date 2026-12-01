@@ -1,3 +1,7 @@
+/** 吉印客应用 CDN（ApiMiddleware：Bearer 为应用 token，店铺 handle / Shopline token 由后端解析） */
+export const GIIKIN_APP_API_BASE = 'https://shopline-app-cdn.qgergdv.com'
+
+/** @deprecated 浏览器直调 Shopline OpenAPI 易受店铺 IP 白名单（433）影响，安装器已改走吉印客代理接口 */
 export const SHOPLINE_METAFIELD_API_VERSION = 'v20260901'
 
 export type MetafieldFieldConfig = {
@@ -9,6 +13,7 @@ export type MetafieldFieldConfig = {
   namespace?: string
   ownerResource?: string
   access?: { admin?: string }
+  validations?: Array<{ name: string; value: string }>
 }
 
 export type InstallerTemplate = {
@@ -101,8 +106,57 @@ export type CreateOutcome =
   | { ok: true; id?: number }
   | { ok: false; alreadyExists: boolean; status: number; message: string }
 
-export function metafieldDefinitionUrl(handle: string): string {
-  return `https://${handle}.myshopline.com/admin/openapi/${SHOPLINE_METAFIELD_API_VERSION}/metafield_definition.json`
+export function giikinMetafieldDefinitionCreateUrl(): string {
+  return `${GIIKIN_APP_API_BASE}/product/metafield/definition/create`
+}
+
+function buildMetafieldDefinitionBody(
+  field: MetafieldFieldConfig,
+  defaults: { namespace: string; ownerResource: string; access?: { admin?: string } }
+): Record<string, unknown> {
+  const namespace = field.namespace ?? defaults.namespace
+  const ownerResource = field.ownerResource ?? defaults.ownerResource
+
+  const body: Record<string, unknown> = {
+    name: field.name,
+    key: field.key,
+    namespace,
+    owner_resource: ownerResource,
+    type: field.type,
+  }
+  if (field.description) body.description = field.description
+  const accessAdmin = field.access?.admin ?? defaults.access?.admin
+  if (accessAdmin) {
+    body.access = { admin: accessAdmin }
+  }
+  if (field.validations?.length) {
+    body.validations = field.validations
+  }
+  return body
+}
+
+function parseGiikinOutcome(payload: any, httpStatus: number): CreateOutcome {
+  const bizCode = typeof payload?.code === 'number' ? payload.code : httpStatus
+  const data = payload?.data
+  const defId =
+    data?.definition?.id ??
+    data?.id ??
+    payload?.definition?.id
+
+  if (bizCode === 200 && defId != null) {
+    return { ok: true, id: Number(defId) }
+  }
+
+  const message = String(
+    payload?.message ??
+    payload?.errors ??
+    (typeof payload === 'string' ? payload : `HTTP ${httpStatus}`)
+  )
+
+  const alreadyExists =
+    /already\s*exist|exists|is\s*exist|重复|已存在|duplicate/i.test(message)
+
+  return { ok: false, alreadyExists, status: bizCode || httpStatus, message }
 }
 
 export async function createMetafieldDefinition(
@@ -111,33 +165,20 @@ export async function createMetafieldDefinition(
   field: MetafieldFieldConfig,
   defaults: { namespace: string; ownerResource: string; access?: { admin?: string } }
 ): Promise<CreateOutcome> {
-  const namespace = field.namespace ?? defaults.namespace
-  const ownerResource = field.ownerResource ?? defaults.ownerResource
+  const body = buildMetafieldDefinitionBody(field, defaults)
+  const url = giikinMetafieldDefinitionCreateUrl()
 
-  const definition: Record<string, unknown> = {
-    name: field.name,
-    key: field.key,
-    namespace,
-    owner_resource: ownerResource,
-    type: field.type,
-  }
-  if (field.description) definition.description = field.description
-  const accessAdmin = field.access?.admin ?? defaults.access?.admin
-  if (accessAdmin) {
-    definition.access = { admin: accessAdmin }
-  }
-
-  const url = metafieldDefinitionUrl(handle)
+  // token 须由 getAccessToken(handle) 取得，与 handle 绑定；后端据此解析已授权店铺并代调 Shopline
 
   let resp: Response
   try {
     resp = await fetch(url, {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + token,
+        Authorization: 'Bearer ' + token,
         'Content-Type': 'application/json; charset=utf-8',
       },
-      body: JSON.stringify({ definition }),
+      body: JSON.stringify(body),
     })
   } catch (e: any) {
     return { ok: false, alreadyExists: false, status: 0, message: `网络/跨域错误: ${e?.message ?? e}` }
@@ -146,16 +187,11 @@ export async function createMetafieldDefinition(
   let payload: any = null
   try { payload = await resp.json() } catch { payload = null }
 
-  if (resp.ok && payload?.definition?.id) {
-    return { ok: true, id: payload.definition.id }
+  if (!payload) {
+    return { ok: false, alreadyExists: false, status: resp.status, message: `HTTP ${resp.status}` }
   }
 
-  const message: string = String(payload?.errors ?? payload?.message ?? `HTTP ${resp.status}`)
-  const alreadyExists =
-    (resp.status === 400 || resp.status === 500) &&
-    /already\s*exist|exists|is\s*exist|重复|已存在|duplicate/i.test(message)
-
-  return { ok: false, alreadyExists, status: resp.status, message }
+  return parseGiikinOutcome(payload, resp.status)
 }
 
 export function buildFallbackScript(
@@ -172,6 +208,7 @@ export function buildFallbackScript(
   return `// 把以下整段粘贴到 ${handle}.myshopline.com 后台任意页面的浏览器 Console 后回车
 (async () => {
   const HANDLE = ${JSON.stringify(handle)};
+  const API = '${GIIKIN_APP_API_BASE}/product/metafield/definition/create';
   const DEFAULTS = ${defaultsJson};
   const FIELDS = ${fieldsJson};
   await new Promise((resolve, reject) => {
@@ -192,6 +229,7 @@ export function buildFallbackScript(
   const Module = await System.import('adminApi');
   const adminApi = new Module.adminApi('001', HANDLE);
   const token = await adminApi.ready();
+  if (!token) { console.error('TOKEN 获取失败'); return; }
   console.log('TOKEN ready');
   const results = [];
   for (const f of FIELDS) {
@@ -201,20 +239,22 @@ export function buildFallbackScript(
     if (f.description) def.description = f.description;
     const accessAdmin = (f.access && f.access.admin) || (DEFAULTS.access && DEFAULTS.access.admin);
     if (accessAdmin) def.access = { admin: accessAdmin };
+    if (f.validations) def.validations = f.validations;
     try {
-      const resp = await fetch('https://' + HANDLE + '.myshopline.com/admin/openapi/${SHOPLINE_METAFIELD_API_VERSION}/metafield_definition.json', {
+      const resp = await fetch(API, {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json; charset=utf-8' },
-        body: JSON.stringify({ definition: def }),
+        body: JSON.stringify(def),
       });
       const data = await resp.json().catch(() => null);
-      results.push({ key: f.key, status: resp.status, ok: resp.ok, body: data });
+      const ok = data && data.code === 200;
+      const msg = data && (data.message || data.errors) || resp.status;
+      results.push({ key: f.key, code: data && data.code, http: resp.status, ok, msg });
     } catch (e) {
-      results.push({ key: f.key, status: 0, ok: false, body: String(e) });
+      results.push({ key: f.key, http: 0, ok: false, msg: String(e) });
     }
   }
-  console.table(results.map(r => ({ key: r.key, status: r.status, ok: r.ok })));
-  console.log('详细 body:', results);
+  console.table(results);
 })();
 `
 }
