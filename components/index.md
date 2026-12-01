@@ -22,6 +22,16 @@ Shopline 自定义分区一览。点「使用说明」查看后台怎么加、�
 | **移动端悬浮购买条** | 商品详情页底部固定加购 / 结账（手机端） | [使用说明](/components/sticky-purchase) |
 | **人员穿搭展示** | 员工/KOL 穿搭卡片，支持网格和轮播两种布局 | [使用说明](/components/staff-style-coordination) |
 | **评论（Review）** | 星级评论卡片横向轮播，可关联商品加购 | [使用说明](/components/review) |
+| **新分类商品** | 分类 Tab + 商品网格 + 横幅，可快速加购 | [使用说明](/components/kenpogen-category-showcase) |
+| **分类导航商品** | 吸顶分类导航 + 分块商品网格，可插场景图 | [使用说明](/components/kenpogen-category) |
+| **SKU 图文切换** | Tab 切换主图与三列子图，可关联商品加购 | [使用说明](/components/sku-tab-showcase) |
+| **可选促销商品** | 左图右文促销卡，集合自动取品或手动覆盖 | [使用说明](/components/selectable-products-lite) |
+| **商品排行 6–10** | 排行第 6～10 名横滑卡片 | [使用说明](/components/kenpogen-product-rank) |
+| **月间排行导航** | 专题页四部门入口，锚点滚动 + 手机悬浮窄条 | [使用说明](/components/kpg-monthly-hero) |
+| **月间排行榜** | 单部门 TOP 商品列表（介绍/好评两种正文） | [使用说明](/components/kpg-monthly-ranking) |
+| **图片优惠券** | 券面图 + 复制券码 + 跳转商品 | [使用说明](/components/kpg-offer-coupon) |
+| **特惠优惠券** | Banner 展开券列表，多种券样式 | [使用说明](/components/special-coupon) |
+| **倒计时条** | 促销文案 + 天时分秒倒计时条 | [使用说明](/components/oakln-countdown-bar) |
 
 ---
 

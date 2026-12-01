@@ -11,6 +11,13 @@
 <div class="changelog-item">
 <time>2026-12-01</time>
 
+**新增组件文档**（对照 kenpogen 近期分区）：[新分类商品](/components/kenpogen-category-showcase)、[分类导航商品](/components/kenpogen-category)、[SKU 图文切换](/components/sku-tab-showcase)、[可选促销商品](/components/selectable-products-lite)、[商品排行 6–10](/components/kenpogen-product-rank)、[月间排行导航](/components/kpg-monthly-hero)、[月间排行榜](/components/kpg-monthly-ranking)、[图片优惠券](/components/kpg-offer-coupon)、[特惠优惠券](/components/special-coupon)、[倒计时条](/components/oakln-countdown-bar)。
+
+</div>
+
+<div class="changelog-item">
+<time>2026-12-01</time>
+
 **元字段一键安装**：改走吉印客 `POST /product/metafield/definition/create`（应用 Bearer token）；普通命名空间 `my_fields` 不再传 `access`（Shopline 要求有 `access.admin` 时 namespace 必须是 `$app:`）。
 
 </div>
