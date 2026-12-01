@@ -5,8 +5,7 @@
   "docHref": "product-variant-picker2",
   "defaults": {
     "namespace": "my_fields",
-    "ownerResource": "products",
-    "access": { "admin": "MERCHANT_READ_WRITE" }
+    "ownerResource": "products"
   },
   "fields": [
     {

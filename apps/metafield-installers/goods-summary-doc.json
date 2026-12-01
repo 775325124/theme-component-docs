@@ -5,8 +5,7 @@
   "docHref": "goods-summary-doc",
   "defaults": {
     "namespace": "my_fields",
-    "ownerResource": "products",
-    "access": { "admin": "MERCHANT_READ_WRITE" }
+    "ownerResource": "products"
   },
   "fields": [
     {

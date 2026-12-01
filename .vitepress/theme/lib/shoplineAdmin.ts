@@ -125,8 +125,9 @@ function buildMetafieldDefinitionBody(
     type: field.type,
   }
   if (field.description) body.description = field.description
+  // Shopline：只有 $app: 命名空间才能带 access.admin；普通命名空间（如 my_fields）禁止传 access
   const accessAdmin = field.access?.admin ?? defaults.access?.admin
-  if (accessAdmin) {
+  if (namespace.startsWith('$app:') && accessAdmin) {
     body.access = { admin: accessAdmin }
   }
   if (field.validations?.length) {
@@ -238,7 +239,7 @@ export function buildFallbackScript(
     const def = { name: f.name, key: f.key, namespace: ns, owner_resource: or, type: f.type };
     if (f.description) def.description = f.description;
     const accessAdmin = (f.access && f.access.admin) || (DEFAULTS.access && DEFAULTS.access.admin);
-    if (accessAdmin) def.access = { admin: accessAdmin };
+    if (String(ns).indexOf('$app:') === 0 && accessAdmin) def.access = { admin: accessAdmin };
     if (f.validations) def.validations = f.validations;
     try {
       const resp = await fetch(API, {

@@ -30,8 +30,10 @@
 | `fields[].description` | 否 | 255 字符内的说明 |
 | `fields[].required` | 否 | 文档用，不影响 API 调用 |
 | `fields[].namespace` | 否 | 字段级 namespace，覆盖 defaults |
-| `defaults.access.admin` | 否 | 模板级默认权限，如 `MERCHANT_READ_WRITE` |
-| `fields[].access.admin` | 否 | 字段级覆盖 `defaults.access` |
+| `defaults.access.admin` | 否 | 仅当 namespace 为 `$app:...` 时才写入请求；普通命名空间（`my_fields`）不要配 |
+| `fields[].access.admin` | 否 | 字段级覆盖；同样仅 `$app:` 命名空间有效 |
+
+Shopline 规则：设置了 `access.admin` 时，`namespace` 必须写成 `$app:{命名空间}`。购买选择器 / 自定义摘要用的是普通 `my_fields`，**不要传 access**。
 
 ## Schema 校验
 
@@ -49,6 +51,6 @@ VS Code / Cursor 打开 JSON 时会自动按 `_installer.schema.json` 提示。
 
 ## 实测记录
 
-- **2026-12-01**：一键安装改为吉印客代理 `POST https://shopline-app-cdn.qgergdv.com/product/metafield/definition/create`（Bearer 应用 token；body 与 OpenAPI 定义字段一致，不再包一层 `definition`）。
+- **2026-12-01**：一键安装改为吉印客代理 `POST https://shopline-app-cdn.qgergdv.com/product/metafield/definition/create`（Bearer 应用 token；body 与 OpenAPI 定义字段一致，不再包一层 `definition`）。普通命名空间 `my_fields` 不传 `access`（Shopline：有 `access.admin` 时 namespace 必须是 `$app:`）。
 - **2026-05-26（Task 1 探测）**：曾直调 `.../admin/openapi/v20260901/metafield_definition.json`（易受店铺 433 IP 白名单影响）。
 - **2026-05-26（Task 1 复测）**：`my_fields` 下 A（不传 access）与 B（传 `MERCHANT_READ_WRITE`）均为 **200**；响应里 `access` 可能仍为 `null`，属服务端表现。实现按模板 `defaults.access` / `fields[].access` 透传，不按 namespace 限制。

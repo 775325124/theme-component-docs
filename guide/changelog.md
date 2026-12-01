@@ -11,7 +11,7 @@
 <div class="changelog-item">
 <time>2026-12-01</time>
 
-**元字段一键安装**：改走吉印客 `POST /product/metafield/definition/create`（应用 Bearer token，避免浏览器直调店铺 OpenAPI 触发 433）。
+**元字段一键安装**：改走吉印客 `POST /product/metafield/definition/create`（应用 Bearer token）；普通命名空间 `my_fields` 不再传 `access`（Shopline 要求有 `access.admin` 时 namespace 必须是 `$app:`）。
 
 </div>
 
