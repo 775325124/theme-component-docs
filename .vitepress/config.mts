@@ -156,7 +156,10 @@ export default defineConfig({
           { text: '月间排行榜', link: '/components/kpg-monthly-ranking' },
           { text: '图片优惠券', link: '/components/kpg-offer-coupon' },
           { text: '特惠优惠券', link: '/components/special-coupon' },
-          { text: '倒计时条', link: '/components/oakln-countdown-bar' },
+          { text: '倒计时公告条', link: '/components/oakln-countdown-bar' },
+          { text: '自定义倒计时', link: '/components/kpg-countdown' },
+          { text: '人气两件组合', link: '/components/kpg-best-pairs' },
+          { text: '商品促销卡片', link: '/components/kenpogen-sale-promotion' },
         ],
       },
       {

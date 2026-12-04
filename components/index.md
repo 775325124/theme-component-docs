@@ -31,7 +31,10 @@ Shopline 自定义分区一览。点「使用说明」查看后台怎么加、�
 | **月间排行榜** | 单部门 TOP 商品列表（介绍/好评两种正文） | [使用说明](/components/kpg-monthly-ranking) |
 | **图片优惠券** | 券面图 + 复制券码 + 跳转商品 | [使用说明](/components/kpg-offer-coupon) |
 | **特惠优惠券** | Banner 展开券列表，多种券样式 | [使用说明](/components/special-coupon) |
-| **倒计时条** | 促销文案 + 天时分秒倒计时条 | [使用说明](/components/oakln-countdown-bar) |
+| **倒计时公告条** | 促销文案 + 天时分秒，可吸顶、按时区结束 | [使用说明](/components/oakln-countdown-bar) |
+| **自定义倒计时** | 左侧文案 + 时分秒（可百分秒）窄条 | [使用说明](/components/kpg-countdown) |
+| **人气两件组合** | 两件一组优惠卡，可组合加购 | [使用说明](/components/kpg-best-pairs) |
+| **商品促销卡片** | 限时价 + 折扣圈 + 包邮/交换标 | [使用说明](/components/kenpogen-sale-promotion) |
 
 ---
 

@@ -9,6 +9,13 @@
 ## 2026-12
 
 <div class="changelog-item">
+<time>2026-12-04</time>
+
+**模板巡检**：kenpogen 当日新增 [人气两件组合](/components/kpg-best-pairs)、[自定义倒计时](/components/kpg-countdown)、[商品促销卡片](/components/kenpogen-sale-promotion)；同步 [倒计时公告条](/components/oakln-countdown-bar)、[特惠优惠券](/components/special-coupon)、[热销商品](/components/best-sellers)、[图片优惠券](/components/kpg-offer-coupon)。sosove-jp / oakln / pettena-jp / daramiyo 自上次巡检后无新的自定义分区提交。
+
+</div>
+
+<div class="changelog-item">
 <time>2026-12-01</time>
 
 **新增组件文档**（对照 kenpogen 近期分区）：[新分类商品](/components/kenpogen-category-showcase)、[分类导航商品](/components/kenpogen-category)、[SKU 图文切换](/components/sku-tab-showcase)、[可选促销商品](/components/selectable-products-lite)、[商品排行 6–10](/components/kenpogen-product-rank)、[月间排行导航](/components/kpg-monthly-hero)、[月间排行榜](/components/kpg-monthly-ranking)、[图片优惠券](/components/kpg-offer-coupon)、[特惠优惠券](/components/special-coupon)、[倒计时条](/components/oakln-countdown-bar)。
