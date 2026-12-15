@@ -1,0 +1,47 @@
+{
+  "$schema": "./_installer.schema.json",
+  "id": "product-variant-picker1",
+  "title": "自定义购买选择器1 · 商品元字段",
+  "docHref": "product-variant-picker1",
+  "defaults": {
+    "namespace": "my_fields",
+    "ownerResource": "products"
+  },
+  "fields": [
+    {
+      "key": "customDiscountTitle",
+      "name": "自定义购买标题",
+      "type": "single_line_text_field",
+      "description": "购买选择器各档标题，英文逗号分隔。例：1点,2点,3点",
+      "required": true
+    },
+    {
+      "key": "custom_discount_variant_num",
+      "name": "自定义购买件数",
+      "type": "single_line_text_field",
+      "description": "各档满几件，与 Shopline 折扣件数一致，逗号分隔。例：1,2,3",
+      "required": true
+    },
+    {
+      "key": "custom_discount_badge_labels",
+      "name": "自定义购买优惠角标",
+      "type": "single_line_text_field",
+      "description": "picker1 会读取但不展示角标；与 picker2 共用店铺时仍建议建此字段。逗号分隔，可留空",
+      "required": false
+    },
+    {
+      "key": "discountQuotas",
+      "name": "优惠档位折扣百分比",
+      "type": "single_line_text_field",
+      "description": "整数百分比，与 Shopline 折扣「减 X%」一致，逗号分隔。例：0,10,20",
+      "required": false
+    },
+    {
+      "key": "fixedDiscountAmounts",
+      "name": "优惠档位固定减免金额",
+      "type": "single_line_text_field",
+      "description": "主货币整数，与 Shopline 折扣「减 X 元」一致；与百分比二选一，逗号分隔。例：0,4000,8460",
+      "required": false
+    }
+  ]
+}

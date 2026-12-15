@@ -9,6 +9,27 @@
 ## 2026-12
 
 <div class="changelog-item">
+<time>2026-12-15</time>
+
+**新增应用插件文档**：[自定义购买选择器1](/apps/product-variant-picker1)（脚本 `product-variant-picker`，应用块「自定义购买」）。元字段与 picker2 相同 5 键（`customDiscountTitle` / `custom_discount_variant_num` / `discountQuotas` / `fixedDiscountAmounts` / `custom_discount_badge_labels`）；picker1 读取角标但不展示。附前台配图与一键安装。
+
+</div>
+
+<div class="changelog-item">
+<time>2026-12-10</time>
+
+**一键安装**：确认 Shopline「创建元字段定义」REST 文档漏列 `rich_text_field`，吉印客 create 白名单已补齐。自定义摘要 `goods-summary-doc` 继续提交该 type，实测通过。勿改成 `multi_line_text_field`。
+
+</div>
+
+<div class="changelog-item">
+<time>2026-12-09</time>
+
+**一键安装**：schema 补上 `rich_text_field` 枚举。当时吉印客 create 因官方 REST 文档漏列该 type 而拒绝；次日白名单补齐后通过。
+
+</div>
+
+<div class="changelog-item">
 <time>2026-12-04</time>
 
 **模板巡检**：kenpogen 当日新增 [人气两件组合](/components/kpg-best-pairs)、[自定义倒计时](/components/kpg-countdown)、[商品促销卡片](/components/kenpogen-sale-promotion)；同步 [倒计时公告条](/components/oakln-countdown-bar)、[特惠优惠券](/components/special-coupon)、[热销商品](/components/best-sellers)、[图片优惠券](/components/kpg-offer-coupon)。sosove-jp / oakln / pettena-jp / daramiyo 自上次巡检后无新的自定义分区提交。

@@ -1,4 +1,4 @@
-# 自定义购买选择器（product-variant-picker2）
+# 自定义购买选择器2（product-variant-picker2）
 
 ::: info 适用范围
 **Shopline 应用插件** · 脚本：`product-variant-picker2` · 仓库：shopline-app-script
@@ -215,6 +215,7 @@ flowchart LR
 
 ## 相关文档
 
+- [自定义购买选择器1（product-variant-picker1）](/apps/product-variant-picker1)
 - [应用插件总览](/apps/)
 - [Shopline 平台配置说明（钉钉文档）](https://alidocs.dingtalk.com/i/nodes/lyQod3RxJK3X744ks44m3ejdJkb4Mw9r?corpId=ding795387c883ef25ff35c2f4657eb6378f&utm_medium=im_card&iframeQuery=utm_medium%3Dim_card%26utm_source%3Dim&utm_scene=person_space&utm_source=im)
 - 主题内「单件规格」区块：使用主题自带规格选择器，见商品详情模板配置

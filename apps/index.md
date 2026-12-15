@@ -12,14 +12,15 @@
 应用脚本挂在商品页或应用块容器里，**不替代**主题自带的规格选择器；常与「多件优惠 / 组合购买」类商品模板一起使用。
 :::
 
-::: warning product-variant-picker2 特别注意
-须先在 Shopline **营销 → 折扣** 配好多件阶梯自动折扣，再在商品元字段里按**相同件数、相同减免**填写；详见 [自定义购买选择器](/apps/product-variant-picker2#必读须配合-shopline-折扣并与元字段一致)。
+::: warning 自定义购买选择器特别注意
+picker1 / picker2 都须先在 Shopline **营销 → 折扣** 配好多件阶梯自动折扣，再按**相同件数、相同减免**填商品元字段（两套脚本共用同一组键名）。详见 [选择器1](/apps/product-variant-picker1) / [选择器2](/apps/product-variant-picker2)。
 :::
 
 ## 插件索引
 
 | 插件 | 介绍 | 使用 |
 |------|------|------|
+| **product-variant-picker1** | 商品详情内嵌购买选择器：档位条 + 规格图宫格；元字段与 picker2 相同 | [打开文档](/apps/product-variant-picker1) |
 | **product-variant-picker2** | 商品详情自定义购买选择器：多件规格 + 阶梯优惠，加购 / 结账 | [打开文档](/apps/product-variant-picker2) |
 | **goods-summary-doc** | 商品详情页富文本摘要，支持换行 + 可选文字滚动 | [打开文档](/apps/goods-summary-doc) |
 

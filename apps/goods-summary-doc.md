@@ -13,7 +13,7 @@
 <MetafieldInstallerButton id="goods-summary-doc" />
 
 ::: tip 一键安装
-点击上方按钮，输入店铺 handle，自动把下表元字段定义写入该店铺。已存在的字段会自动跳过。
+点击上方按钮，输入店铺 handle，自动把下表元字段定义写入该店铺。已存在的字段会自动跳过。类型必须是 `rich_text_field`（前台按富文本 JSON 解析），不要改成 `multi_line_text_field`。
 :::
 
 在 **设置 → 元字段 → 商品** 中创建以下字段：
@@ -92,4 +92,5 @@
 ## 相关文档
 
 - [应用插件总览](/apps/)
-- [自定义购买选择器](/apps/product-variant-picker2)
+- [自定义购买选择器1](/apps/product-variant-picker1)
+- [自定义购买选择器2](/apps/product-variant-picker2)
