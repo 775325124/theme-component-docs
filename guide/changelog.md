@@ -11,7 +11,7 @@
 <div class="changelog-item">
 <time>2026-12-15</time>
 
-**新增应用插件文档**：[自定义购买选择器1](/apps/product-variant-picker1)（脚本 `product-variant-picker`，应用块「自定义购买」）。元字段与 picker2 相同 5 键（`customDiscountTitle` / `custom_discount_variant_num` / `discountQuotas` / `fixedDiscountAmounts` / `custom_discount_badge_labels`）；picker1 读取角标但不展示。附前台配图与一键安装。
+**新增应用插件文档**：[自定义购买选择器1](/apps/product-variant-picker1) 运营配置说明（应用块「自定义购买」）。折扣和元字段与选择器2大体相同；差异：页内铺开、规格用图片宫格、无角标、主题项不同。钉钉平台文档仍是选择器2的截图，1 请看本页，不要套用 2。
 
 </div>
 

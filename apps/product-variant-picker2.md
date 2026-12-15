@@ -13,7 +13,7 @@
     <strong>Shopline 后台怎么装应用、怎么挂到商品页、平台里要点哪里</strong>——请优先打开下方钉钉文档；本页其余章节是<strong>元字段填写</strong>与<strong>折扣和元字段对齐</strong>，技术实施也会用到。
   </p>
   <div class="ops-callout__split">
-    <p class="ops-callout__hint">建议收藏钉钉文档；改折扣或上架新商品时，先对照文档再回来填元字段。</p>
+    <p class="ops-callout__hint">建议收藏钉钉文档；改折扣或上架新商品时，先对照文档再回来填元字段。店铺若挂的是应用块「自定义购买」（不带 2），请改看选择器1文档，不要用本页钉钉截图。</p>
     <a
       class="ops-callout__cta"
       href="https://alidocs.dingtalk.com/i/nodes/lyQod3RxJK3X744ks44m3ejdJkb4Mw9r?corpId=ding795387c883ef25ff35c2f4657eb6378f&utm_medium=im_card&iframeQuery=utm_medium%3Dim_card%26utm_source%3Dim&utm_scene=person_space&utm_source=im"

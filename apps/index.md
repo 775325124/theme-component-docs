@@ -20,7 +20,7 @@ picker1 / picker2 都须先在 Shopline **营销 → 折扣** 配好多件阶梯
 
 | 插件 | 介绍 | 使用 |
 |------|------|------|
-| **product-variant-picker1** | 商品详情内嵌购买选择器：档位条 + 规格图宫格；元字段与 picker2 相同 | [打开文档](/apps/product-variant-picker1) |
+| **product-variant-picker1** | 运营配置：应用块「自定义购买」；页内档位 + 规格图；折扣/元字段与 2 大体相同 | [打开文档](/apps/product-variant-picker1) |
 | **product-variant-picker2** | 商品详情自定义购买选择器：多件规格 + 阶梯优惠，加购 / 结账 | [打开文档](/apps/product-variant-picker2) |
 | **goods-summary-doc** | 商品详情页富文本摘要，支持换行 + 可选文字滚动 | [打开文档](/apps/goods-summary-doc) |
 
