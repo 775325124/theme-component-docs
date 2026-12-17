@@ -191,6 +191,7 @@ export default defineConfig({
           { text: '轮播默认显示第 N 张', link: '/snippets/carousel-default-slide' },
           { text: '多件捆绑默认选最后一项', link: '/snippets/bundle-default-last' },
           { text: '评论日期自动更新（多列）', link: '/snippets/comment-date-auto-update' },
+          { text: 'M 件 N 元折扣直接结账', link: '/snippets/discount-hide-add-to-cart' },
           { text: '新片段模板', link: '/snippets/template' },
         ],
       },
